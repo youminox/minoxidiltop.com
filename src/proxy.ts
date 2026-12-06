@@ -21,6 +21,9 @@ const VALID_CATEGORIES = new Set([
   "you-minox-crema",
   "cuidado-barba-y-rutinas",
   "regulacion-digemid-peru",
+  "herramientas-y-dispositivos-amazon",
+  "shampoos-suplementos-y-cosmetica",
+  "farmacologia-y-casos-clinicos",
 ]);
 
 function cleanRedirect(request: NextRequest, pathname: string) {

@@ -136,6 +136,19 @@ export default function AmazonAffiliateBox({
           </div>
         </div>
 
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex items-start gap-3.5">
+            <CategoryIcon type={primaryProduct.categoryType} />
+            <div>
+              <h4 className="text-base font-extrabold text-slate-900 leading-snug">
+                {primaryProduct.title}
+              </h4>
+              <p className="mt-1 text-xs text-slate-600 leading-relaxed">
+                {primaryProduct.subtitle}
+              </p>
+              <p className="mt-1.5 text-[11px] font-bold text-amber-800">
+                Disponible en {storeName} • Tag afiliado: {activeTag}
+              </p>
             </div>
           </div>
 
@@ -186,6 +199,20 @@ export default function AmazonAffiliateBox({
           </div>
         </div>
 
+        <div className="space-y-3">
+          {products.map((product) => {
+            const url = buildAmazonUrl(product, region);
+            return (
+              <div
+                key={product.id}
+                className="rounded-xl border border-amber-200/80 bg-white p-3.5 shadow-2xs"
+              >
+                <span className="inline-block text-[10px] font-extrabold text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full">
+                  {product.badge}
+                </span>
+                <h4 className="mt-1.5 text-xs font-extrabold text-slate-900 leading-snug">
+                  {product.title}
+                </h4>
                 <a
                   href={url}
                   target="_blank"
@@ -303,6 +330,7 @@ export default function AmazonAffiliateBox({
               </div>
 
 
+              <div className="mt-5 pt-3 border-t border-slate-100">
                 <a
                   href={url}
                   target="_blank"

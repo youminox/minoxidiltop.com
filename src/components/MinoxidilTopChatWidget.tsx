@@ -235,7 +235,7 @@ export default function MinoxidilTopChatWidget() {
           id: "a-err-" + Date.now(),
           role: "assistant",
           content:
-            "En este momento hubo una demora en la conexión. Puedes explorar nuestras 500 guías en [MinoxidilTop.com](https://minoxidiltop.com/blog/) o visitar la tienda oficial del #1 en Perú: [YouMinox.com](https://youminox.com).",
+            "En este momento hubo una demora en la conexión. Puedes explorar nuestras 700 guías en [MinoxidilTop.com](https://minoxidiltop.com/blog/) o visitar la tienda oficial del #1 en Perú: [YouMinox.com](https://youminox.com).",
           suggestedOptions: ["Intentar de nuevo"],
           createdAt: new Date().toISOString(),
         };
@@ -408,7 +408,7 @@ export default function MinoxidilTopChatWidget() {
                   </span>
                 </div>
                 <p className="text-xs text-emerald-100/90 truncate mt-0.5">
-                  Barba, Cabello, Cejas, You Minox &amp; Amazon · 500 guías
+                  Barba, Cabello, Cejas, You Minox &amp; Amazon · 700 guías
                 </p>
               </div>
             </div>

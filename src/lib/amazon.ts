@@ -440,6 +440,76 @@ export function getContextualAmazonProducts(
     };
   }
 
+  // 1b. Herramientas y Dispositivos Amazon (LLLT, Dermapen, Trimmers, Masajeadores)
+  if (
+    categorySlug === "herramientas-y-dispositivos-amazon" ||
+    s.includes("lllt") ||
+    s.includes("laser") ||
+    s.includes("shaver") ||
+    s.includes("trimmer") ||
+    s.includes("recortadora") ||
+    s.includes("masajeador") ||
+    s.includes("cepillo")
+  ) {
+    return {
+      sectionTitle:
+        "⚙️ Dispositivos y Herramientas Clínicas Más Vendidas en Amazon",
+      sectionSubtitle:
+        "Equipos de grado profesional para potenciar la microcirculación folicular, aplicar micro-punción vertical y perfilar la barba sin irritar la piel:",
+      products: [
+        CATALOG.DERMA_STAMP_ADJUSTABLE,
+        CATALOG.PHILIPS_BEARD_TRIMMER,
+        CATALOG.DERMA_ROLLER_05MM,
+      ],
+    };
+  }
+
+  // 1c. Shampoos, Suplementos y Cosmética (Ketoconazol, Biotina, Zinc, Ceramidas, SPF)
+  if (
+    categorySlug === "shampoos-suplementos-y-cosmetica" ||
+    s.includes("suplemento") ||
+    s.includes("zinc") ||
+    s.includes("saw palmetto") ||
+    s.includes("ceramida") ||
+    s.includes("protector solar") ||
+    s.includes("acido hialuronico")
+  ) {
+    return {
+      sectionTitle:
+        "🧪 Shampoos Clínicos, Suplementos y Cosmética Dermo-Capilar en Amazon",
+      sectionSubtitle:
+        "Fórmulas complementarias sin sulfatos, complejos de Biotina + Saw Palmetto y barrera de ceramidas para proteger tu piel y maximizar la densidad:",
+      products: [
+        CATALOG.NIZORAL_KETOCONAZOLE,
+        CATALOG.MENS_BIOTIN_SAW_PALMETTO,
+        CATALOG.CERAMIDE_FACIAL_MOISTURIZER,
+      ],
+    };
+  }
+
+  // 1d. Farmacología y Casos Clínicos (Tricoscopía, Tretinoína, Sulfotransferasa, Efluvio)
+  if (
+    categorySlug === "farmacologia-y-casos-clinicos" ||
+    s.includes("tricoscopia") ||
+    s.includes("sulfotransferasa") ||
+    s.includes("tretinoina") ||
+    s.includes("mesoterapia") ||
+    s.includes("efluvio") ||
+    s.includes("biopsia")
+  ) {
+    return {
+      sectionTitle:
+        "🔬 Soporte Dermo-Clínico en Amazon para Protocolos Médicos y Piel Tratada",
+      sectionSubtitle:
+        "Complementos dermatológicos recomendados para controlar inflamación folicular, cuidar la barrera cutánea y optimizar la respuesta tópica:",
+      products: [
+        CATALOG.DERMA_STAMP_ADJUSTABLE,
+        CATALOG.NIZORAL_KETOCONAZOLE,
+        CATALOG.CERAMIDE_FACIAL_MOISTURIZER,
+      ],
+    };
+  }
+
   // 2. Dermaroller, Microneedling, Biotina, Colágeno y Rutinas
   if (
     s.includes("dermaroller") ||

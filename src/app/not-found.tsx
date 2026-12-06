@@ -35,7 +35,7 @@ export default function NotFound() {
               href="/blog/"
               className="rounded-xl bg-primary px-5 py-3 text-xs font-extrabold text-white"
             >
-              📚 Ver las 500 Guías
+              📚 Ver las 700 Guías
             </Link>
           </div>
           <div className="mt-10 flex flex-wrap justify-center gap-2">

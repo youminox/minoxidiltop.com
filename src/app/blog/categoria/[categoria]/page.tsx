@@ -105,7 +105,7 @@ export default async function BlogCategoryPage({ params }: Props) {
       {
         "@type": "ListItem",
         position: 2,
-        name: "500 Artículos y Guías",
+        name: "700 Artículos y Guías",
         item: `${SITE_URL}/blog/`,
       },
       {
@@ -141,7 +141,7 @@ export default async function BlogCategoryPage({ params }: Props) {
             </Link>
             <span>/</span>
             <Link href="/blog/" className="hover:text-primary">
-              500 Artículos y Guías
+              700 Artículos y Guías
             </Link>
             <span>/</span>
             <span className="text-slate-900 font-bold">{categoryName}</span>
@@ -157,7 +157,7 @@ export default async function BlogCategoryPage({ params }: Props) {
                 href="/blog/"
                 className="text-xs font-bold text-amber-300 hover:underline"
               >
-                ← Ver las 12 Categorías (500 Guías)
+                ← Ver las 15 Categorías (700 Guías)
               </Link>
             </div>
 
@@ -189,7 +189,7 @@ export default async function BlogCategoryPage({ params }: Props) {
                   href="/blog/"
                   className="rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-bold text-slate-200 hover:bg-white/20 transition"
                 >
-                  Todas (500)
+                  Todas (700)
                 </Link>
                 {Object.entries(BLOG_CATEGORIES).map(([slug, label]) => {
                   const isActive = slug === categoria;

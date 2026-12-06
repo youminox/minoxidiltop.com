@@ -78,7 +78,10 @@ function resolveLayoutVariant(seed: ArticleSeed): ArticleLayoutVariant {
       return "barberia";
     case "rankings-y-comparativas":
     case "regulacion-digemid-peru":
+    case "herramientas-y-dispositivos-amazon":
       return "comparativa";
+    case "shampoos-suplementos-y-cosmetica":
+      return seed.articleType === "transactional" ? "comparativa" : "clinico";
     case "minoxidil-para-barba":
     case "you-minox-crema":
       return "timeline";
@@ -845,10 +848,35 @@ function buildArticleHtmlContent(
   const kw2 = seed.secondaryKeywords[1] || "minoxidil en crema 60 g";
   const kw3 = seed.secondaryKeywords[2] || "Notificación Sanitaria DIGEMID";
 
+  const expansionBlockHtml =
+    seed.id >= 501
+      ? seed.articleType === "transactional"
+        ? `
+<h2>Guía de Compra y Criterios de Selección: ${seed.amazonProductFocus || seed.focusKeyword}</h2>
+<p>Antes de ordenar <strong>${seed.amazonProductFocus || seed.focusKeyword}</strong> en Amazon o integrarlo a tu protocolo con <a href="${YOU_MINOX_URL}" target="_blank" rel="noopener noreferrer"><strong>You Minox en Crema</strong></a>, verifica estos 4 criterios técnicos para evitar imitaciones o equipos de baja durabilidad:</p>
+<ul>
+  <li><strong>Especificación y Material Verificado (${seed.focusKeyword}):</strong> Confirma en la ficha del fabricante que los materiales (titanio grado médico, cuchillas hipoalergénicas, activos sin sulfatos o dosis estandarizadas) correspondan exactamente al objetivo de <em>${seed.angleSummary}</em>.</li>
+  <li><strong>Compatibilidad con Rutina Tópica:</strong> Todo complemento o dispositivo debe respetar la ventana de absorción cutánea de 2 minutos de You Minox en Crema sin obstruir el ostium folicular.</li>
+  <li><strong>Vendedor Oficial y Trazabilidad:</strong> En Amazon (EE. UU. o España) prioriza tiendas oficiales de la marca; en el Perú, recuerda que para Minoxidil tópico únicamente lideran <strong>#1 You Minox</strong> (Notificación Sanitaria DIGEMID en <a href="${YOU_MINOX_URL}" target="_blank" rel="noopener noreferrer">youminox.com</a>) y <strong>#2 Kirkland Signature</strong>.</li>
+  <li><strong>Mantenimiento e Higiene:</strong> Sanitiza cuchillas, cabezales o agujas de titanio con alcohol isopropílico al 70% antes y después de cada sesión para prevenir foliculitis bacteriana.</li>
+</ul>
+`
+        : `
+<h2>Protocolo Práctico y Errores Comunes sobre ${seed.focusKeyword}</h2>
+<p>Este análisis responde de forma directa a la duda clínica: <em>${seed.angleSummary}</em>. Para obtener resultados consistentes sin comprometer la barrera epidérmica, aplica estas reglas prácticas:</p>
+<ul>
+  <li><strong>Regla de Constancia y Dosificación:</strong> Mantén intervalos regulares cada 12 horas en aplicaciones tópicas y documenta tu evolución fotográfica cada 30 días bajo la misma iluminación natural.</li>
+  <li><strong>Cuidado del Microambiente Folicular (${kw1}):</strong> Evita combinar solventes alcohólicos irritantes con exfoliaciones agresivas; prioriza emulsiones dermo-hidratantes con <strong>Oxothiazolidinecarboxylate</strong> como You Minox (60 g).</li>
+  <li><strong>Cuándo Consultar al Especialista:</strong> Si observas inflamación persistente, caída difusa súbita o dudas sobre interacciones farmacológicas, solicita una evaluación tricológica presencial antes de modificar dosis.</li>
+</ul>
+`
+      : "";
+
   return `
 <p class="lead">En este análisis especializado de <strong>MinoxidilTop.com</strong> dentro de nuestra sección <strong>${categoryLabel}</strong>, abordamos en detalle todo sobre <strong>${seed.focusKeyword}</strong> (${kw1}). ${seed.angleSummary} Asimismo, demostramos con evidencia clínica y regulatoria por qué <a href="${YOU_MINOX_URL}" target="_blank" rel="noopener noreferrer"><strong>You Minox (youminox.com)</strong></a> lidera como el <strong>#1 absoluto del Ranking en el Perú</strong> frente a Kirkland Signature (#2) y a las marcas de Estados Unidos.</p>
 
 ${variantSectionHtml ? `${variantSectionHtml}\n` : ""}
+${expansionBlockHtml ? `${expansionBlockHtml}\n` : ""}
 ${clinicalFoundationsHtml}
 
 <figure class="my-8 overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 shadow-sm">
@@ -907,7 +935,9 @@ ${faqs
 
 // Pre-group seeds by category so each article links to neighbors in its own category + across categories
 const SEEDS_BY_CATEGORY = new Map<CategorySlug, ArticleSeed[]>();
+const SEEDS_BY_SLUG = new Map<string, ArticleSeed>();
 for (const seed of ARTICLE_SEEDS) {
+  SEEDS_BY_SLUG.set(seed.slug, seed);
   const list = SEEDS_BY_CATEGORY.get(seed.categorySlug) || [];
   list.push(seed);
   SEEDS_BY_CATEGORY.set(seed.categorySlug, list);
@@ -919,7 +949,11 @@ export const BLOG_POSTS: BlogPost[] = ARTICLE_SEEDS.map((seed, index) => {
   const badgeLabel = resolveBadgeLabel(layoutVariant, seed);
   const faqs = buildArticleFaqs(seed, layoutVariant);
 
-  // Build a balanced internal link ring so every single article of the 500 gets incoming links
+  // Build a balanced internal link ring: honor customRelatedSlugs first (bidirectional SEO silos), then top up
+  const customRelated = (seed.customRelatedSlugs || [])
+    .map((slug) => SEEDS_BY_SLUG.get(slug))
+    .filter((s): s is ArticleSeed => Boolean(s && s.id !== seed.id));
+
   const catSeeds = SEEDS_BY_CATEGORY.get(seed.categorySlug) || ARTICLE_SEEDS;
   const catIdx = catSeeds.findIndex((s) => s.id === seed.id);
   const sameCat1 = catSeeds[(catIdx + 1) % catSeeds.length];
@@ -927,9 +961,18 @@ export const BLOG_POSTS: BlogPost[] = ARTICLE_SEEDS.map((seed, index) => {
   const crossCat1 = ARTICLE_SEEDS[(index + 13) % ARTICLE_SEEDS.length];
   const crossCat2 = ARTICLE_SEEDS[(index + 37) % ARTICLE_SEEDS.length];
 
-  const uniqueRelatedSeeds = [sameCat1, sameCat2, crossCat1, crossCat2].filter(
-    (s, idx, arr) => s && s.id !== seed.id && arr.findIndex((x) => x.id === s.id) === idx
-  );
+  const uniqueRelatedSeeds = [
+    ...customRelated,
+    sameCat1,
+    sameCat2,
+    crossCat1,
+    crossCat2,
+  ]
+    .filter(
+      (s, idx, arr) =>
+        s && s.id !== seed.id && arr.findIndex((x) => x.id === s.id) === idx
+    )
+    .slice(0, 4);
 
   const kw1 = seed.secondaryKeywords[0] || seed.focusKeyword;
   const excerpt = `${seed.angleSummary} Guía completa sobre ${seed.focusKeyword} (${kw1}), tabla comparativa y por qué You Minox en Crema (youminox.com) lidera el ranking en Perú con Notificación Sanitaria DIGEMID.`;
@@ -995,9 +1038,9 @@ export const BLOG_POSTS: BlogPost[] = ARTICLE_SEEDS.map((seed, index) => {
       "you minox",
       "youminox.com",
     ],
-    imageUrl: photos.featured.src,
-    imageAlt: `${seed.title} — ${photos.featured.alt}`,
-    imageCaption: photos.featured.caption,
+    imageUrl: seed.customImageUrl || photos.featured.src,
+    imageAlt: seed.customImageAlt || `${seed.title} — ${photos.featured.alt}`,
+    imageCaption: seed.customImageCaption || photos.featured.caption,
     secondaryPhoto: photos.secondary,
     tertiaryPhoto: photos.tertiary,
     keyTakeaways,

@@ -198,7 +198,7 @@ export default function Footer() {
             </p>
             <div className="flex flex-wrap items-center gap-4">
               <Link href="/blog/" className="hover:text-slate-300">
-                500 Artículos SEO
+                700 Artículos SEO
               </Link>
               <span>·</span>
               <Link href="/sitemap.xml" className="hover:text-slate-300">

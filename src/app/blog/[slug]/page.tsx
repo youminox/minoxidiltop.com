@@ -656,7 +656,7 @@ export default async function BlogSlugPage({ params }: Props) {
       {
         "@type": "ListItem",
         position: 2,
-        name: "500 Artículos y Guías",
+        name: "700 Artículos y Guías",
         item: `${SITE_URL}/blog/`,
       },
       {
@@ -728,7 +728,7 @@ export default async function BlogSlugPage({ params }: Props) {
                       d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"
                     />
                   </svg>
-                  Volver a las 500 guías especializadas
+                  Volver a las 700 guías especializadas
                 </Link>
                 <Link
                   href="/#top-5-ranking"
@@ -799,7 +799,7 @@ export default async function BlogSlugPage({ params }: Props) {
               {/* Key Takeaways Box */}
               <div className="mt-8 rounded-2xl border border-emerald-200 bg-emerald-50/60 p-6">
                 <h2 className="text-sm font-extrabold uppercase tracking-wider text-emerald-900 mb-3 flex items-center gap-2">
-                  <span>✅</span> Puntos Clave de esta Guía (#{post.id} de 500)
+                  <span>✅</span> Puntos Clave de esta Guía (#{post.id} de 700)
                 </h2>
                 <ul className="space-y-2 text-sm text-slate-800">
                   {post.keyTakeaways.map((item, idx) => (

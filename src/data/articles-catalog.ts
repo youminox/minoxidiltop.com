@@ -1,4 +1,5 @@
 import { EXTRA_ARTICLE_SEEDS } from "./articles-extra";
+import { EXPANSION_200_SEEDS } from "./articles-expansion-200";
 
 export type CategorySlug =
   | "rankings-y-comparativas"
@@ -12,7 +13,10 @@ export type CategorySlug =
   | "minoxidil-para-cejas-y-piel"
   | "you-minox-crema"
   | "cuidado-barba-y-rutinas"
-  | "regulacion-digemid-peru";
+  | "regulacion-digemid-peru"
+  | "herramientas-y-dispositivos-amazon"
+  | "shampoos-suplementos-y-cosmetica"
+  | "farmacologia-y-casos-clinicos";
 
 export type ArticleLayoutVariant =
   | "geoperu"
@@ -35,6 +39,9 @@ export const BLOG_CATEGORIES: Record<CategorySlug, string> = {
   "you-minox-crema": "🇵🇪 Especial You Minox en Crema",
   "cuidado-barba-y-rutinas": "🔬 Ciencia Folicular y Rutinas",
   "regulacion-digemid-peru": "🛡️ Regulación DIGEMID y Compra Segura",
+  "herramientas-y-dispositivos-amazon": "⚙️ Herramientas y Dispositivos Amazon",
+  "shampoos-suplementos-y-cosmetica": "🧪 Shampoos, Suplementos y Cosmética",
+  "farmacologia-y-casos-clinicos": "🩺 Farmacología y Casos Clínicos",
 };
 
 export const CATEGORY_DESCRIPTIONS: Record<CategorySlug, string> = {
@@ -62,6 +69,12 @@ export const CATEGORY_DESCRIPTIONS: Record<CategorySlug, string> = {
     "Rutinas complementarias con dermaroller, biotina, cepillo de cerdas de jabalí, limpieza facial, protector solar y hábitos para maximizar el crecimiento folicular.",
   "regulacion-digemid-peru":
     "Importancia de la Notificación Sanitaria Obligatoria (DIGEMID) en el Perú, cómo identificar productos originales y por qué solo existen dos marcas referentes en el país.",
+  "herramientas-y-dispositivos-amazon":
+    "Comparativas y guías de compra de trimmers, shavers, dermapens, derma stamps graduables, cascos láser LLLT y herramientas de precisión disponibles en Amazon.",
+  "shampoos-suplementos-y-cosmetica":
+    "Análisis de shampoos con ketoconazol, cafeína y saw palmetto, suplementación con biotina, zinc y vitamina D3, aceites portadores y cosmética facial compatible con Minoxidil.",
+  "farmacologia-y-casos-clinicos":
+    "Dossiers médicos avanzados sobre sulfotransferasa folicular, tricoscopía digital, combinaciones con tretinoína, efluvio telógeno, mesoterapia y casos clínicos complejos.",
 };
 
 export interface ArticleSeed {
@@ -84,6 +97,12 @@ export interface ArticleSeed {
   regulator?: string;
   currency?: string;
   localBrands?: string;
+  customImageUrl?: string;
+  customImageAlt?: string;
+  customImageCaption?: string;
+  customRelatedSlugs?: string[];
+  articleType?: "informational" | "transactional";
+  amazonProductFocus?: string;
 }
 
 const BASE_ARTICLE_SEEDS: ArticleSeed[] = [
@@ -1386,5 +1405,6 @@ const BASE_ARTICLE_SEEDS: ArticleSeed[] = [
 export const ARTICLE_SEEDS: ArticleSeed[] = [
   ...BASE_ARTICLE_SEEDS,
   ...EXTRA_ARTICLE_SEEDS,
+  ...EXPANSION_200_SEEDS,
 ];
 

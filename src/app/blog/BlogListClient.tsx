@@ -49,7 +49,7 @@ export default function BlogListClient({
                 setSearchQuery(e.target.value);
                 setVisibleCount(PAGE_SIZE);
               }}
-              placeholder="Buscar entre los 500 artículos (ej. Miraflores, Arequipa, México, Miami, barba, cejas, DIGEMID)..."
+              placeholder="Buscar entre los 700 artículos (ej. Miraflores, Arequipa, México, Miami, barba, cejas, DIGEMID)..."
               className="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3.5 pl-11 text-sm text-gray-900 focus:border-primary focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/20"
             />
             <svg

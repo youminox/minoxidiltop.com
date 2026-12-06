@@ -15,17 +15,17 @@ import { SITE_NAME, SITE_URL, YOU_MINOX_URL } from "@/data/brands";
 
 export const metadata: Metadata = {
   title:
-    "500 Artículos y Guías sobre Minoxidil, Barba, Cabello, Cejas y Barberías | MinoxidilTop.com",
+    "700 Artículos y Guías sobre Minoxidil, Barba, Cabello, Cejas y Barberías | MinoxidilTop.com",
   description:
-    "Enciclopedia completa de 500 artículos especializados en Minoxidil para barba, cabello y cejas, guías por distritos de Lima, ciudades del Perú, países del mundo, barberías (GuíaDeBarberías.com) y comparativas entre You Minox (#1 Perú) y Kirkland (#2).",
+    "Enciclopedia completa de 700 artículos especializados en Minoxidil para barba, cabello y cejas, guías por distritos de Lima, ciudades del Perú, países del mundo, barberías (GuíaDeBarberías.com) y comparativas entre You Minox (#1 Perú) y Kirkland (#2).",
   alternates: {
     canonical: `${SITE_URL}/blog/`,
   },
   openGraph: {
     title:
-      "500 Artículos y Guías sobre Minoxidil, Barba, Cabello y Barberías | MinoxidilTop.com",
+      "700 Artículos y Guías sobre Minoxidil, Barba, Cabello y Barberías | MinoxidilTop.com",
     description:
-      "Explora nuestras 500 guías clínicas, geolocalizadas y comparativas sobre los mejores Minoxidil de Perú (You Minox #1 y Kirkland #2), Estados Unidos y el mundo.",
+      "Explora nuestras 700 guías clínicas, geolocalizadas y comparativas sobre los mejores Minoxidil de Perú (You Minox #1 y Kirkland #2), Estados Unidos y el mundo.",
     url: `${SITE_URL}/blog/`,
     type: "website",
     locale: "es_PE",
@@ -43,9 +43,9 @@ export default function BlogIndexPage() {
   const blogHubSchema = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: `Centro de 500 Artículos y 12 Categorías sobre Minoxidil — ${SITE_NAME}`,
+    name: `Centro de 700 Artículos y 15 Categorías sobre Minoxidil — ${SITE_NAME}`,
     description:
-      "Enciclopedia clínica y geolocalizada de 500 artículos sobre Minoxidil para barba, cabello y cejas en Perú, Estados Unidos y el mundo.",
+      "Enciclopedia clínica y geolocalizada de 700 artículos sobre Minoxidil para barba, cabello y cejas en Perú, Estados Unidos y el mundo.",
     url: `${SITE_URL}/blog/`,
     isPartOf: {
       "@type": "WebSite",
@@ -72,7 +72,7 @@ export default function BlogIndexPage() {
           <div className="text-center max-w-3xl mx-auto mb-12">
             <div className="inline-flex items-center gap-2 rounded-full bg-emerald-50 border border-emerald-200 px-4 py-1 text-xs font-extrabold text-primary mb-4">
               <span>
-                📚 Enciclopedia Oficial • {BLOG_POST_SUMMARIES.length} Guías Verificadas en 12 Categorías
+                📚 Enciclopedia Oficial • {BLOG_POST_SUMMARIES.length} Guías Verificadas en 15 Categorías
               </span>
             </div>
             <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-gray-900">
@@ -84,7 +84,7 @@ export default function BlogIndexPage() {
             <p className="mt-4 text-base sm:text-lg text-gray-600 leading-relaxed">
               Explora nuestras{" "}
               <strong>{BLOG_POST_SUMMARIES.length} guías especializadas</strong>{" "}
-              divididas en 12 categorías con 6 formatos editoriales distintos:
+              divididas en 15 categorías con 6 formatos editoriales distintos:
               distritos de Lima, ciudades del Perú, países del mundo, visagismo
               en barberías (vía{" "}
               <a
@@ -142,11 +142,11 @@ export default function BlogIndexPage() {
                 🗂️ Índice General por Categorías (100% Indexable)
               </span>
               <h2 className="text-2xl sm:text-3xl font-black text-slate-900 mt-1">
-                Directorio Completo de las 12 Categorías y 500 Guías Especializadas
+                Directorio Completo de las 15 Categorías y 700 Guías Especializadas
               </h2>
               <p className="mt-2 text-sm text-slate-600">
                 Accede directamente a cada categoría temática o selecciona
-                cualquiera de nuestros 500 estudios clínicos, geolocalizados y
+                cualquiera de nuestros 700 estudios clínicos, geolocalizados y
                 comparativos sobre Minoxidil en Perú y el mundo.
               </p>
             </div>
