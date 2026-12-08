@@ -13,6 +13,16 @@ import {
   TOP_NATIONAL_BARBERIAS,
   type PeruBarberiaSummary,
 } from "./barberias-peru";
+import llmArticlesJson from "./llm-articles.json";
+
+type LlmArticleEntry = {
+  excerpt: string;
+  keyTakeaways: string[];
+  faqs: { question: string; answer: string }[];
+  content: string;
+};
+
+const LLM_ARTICLES = llmArticlesJson as Record<string, LlmArticleEntry>;
 
 export {
   BLOG_CATEGORIES,
@@ -1022,11 +1032,13 @@ export const BLOG_POSTS: BlogPost[] = ARTICLE_SEEDS.map((seed, index) => {
     localBarberias
   );
 
+  const llm = LLM_ARTICLES[seed.slug];
+
   return {
     id: seed.id,
     slug: seed.slug,
     title: seed.title,
-    excerpt,
+    excerpt: llm?.excerpt || excerpt,
     categorySlug: seed.categorySlug,
     categoryName: BLOG_CATEGORIES[seed.categorySlug],
     publishedAt: seed.publishedAt,
@@ -1043,9 +1055,9 @@ export const BLOG_POSTS: BlogPost[] = ARTICLE_SEEDS.map((seed, index) => {
     imageCaption: seed.customImageCaption || photos.featured.caption,
     secondaryPhoto: photos.secondary,
     tertiaryPhoto: photos.tertiary,
-    keyTakeaways,
-    faqs,
-    content: htmlContent,
+    keyTakeaways: llm?.keyTakeaways?.length ? llm.keyTakeaways : keyTakeaways,
+    faqs: llm?.faqs?.length ? llm.faqs : faqs,
+    content: llm?.content || htmlContent,
     layoutVariant,
     badgeLabel,
     geoPeruInfo,
