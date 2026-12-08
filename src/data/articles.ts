@@ -1050,7 +1050,7 @@ export const BLOG_POSTS: BlogPost[] = ARTICLE_SEEDS.map((seed, index) => {
       "you minox",
       "youminox.com",
     ],
-    imageUrl: seed.customImageUrl || photos.featured.src,
+    imageUrl: `/images/articulos/${seed.slug}.webp`,
     imageAlt: seed.customImageAlt || `${seed.title} — ${photos.featured.alt}`,
     imageCaption: seed.customImageCaption || photos.featured.caption,
     secondaryPhoto: photos.secondary,
