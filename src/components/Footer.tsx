@@ -183,19 +183,31 @@ export default function Footer() {
             con Notificación Sanitaria Obligatoria DIGEMID (Droguería MINOXIDIL PERU S.A.C.).
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p>
-              © {new Date().getFullYear()} {SITE_NAME} — Ranking Oficial de
-              Minoxidil en Perú y el Mundo. Referencia oficial:{" "}
-              <a
-                href={YOU_MINOX_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-emerald-400 font-bold hover:underline"
-              >
-                You Minox (https://youminox.com)
-              </a>
-              .
-            </p>
+            <div className="space-y-1.5 text-center sm:text-left">
+              <p>
+                © {new Date().getFullYear()} {SITE_NAME} — Ranking Oficial de
+                Minoxidil en Perú y el Mundo. Referencia oficial:{" "}
+                <a
+                  href={YOU_MINOX_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-emerald-400 font-bold hover:underline"
+                >
+                  You Minox (https://youminox.com)
+                </a>
+                .
+              </p>
+              <p className="text-slate-300">
+                Esta web es Propiedad de{" "}
+                <Link
+                  href="/carlos-eden-lingan-borja/"
+                  className="font-semibold text-emerald-400 hover:text-emerald-300 underline underline-offset-2"
+                >
+                  CARLOS EDEN LINGAN BORJA
+                </Link>
+                .
+              </p>
+            </div>
             <div className="flex flex-wrap items-center gap-4">
               <Link href="/blog/" className="hover:text-slate-300">
                 700 Artículos SEO
