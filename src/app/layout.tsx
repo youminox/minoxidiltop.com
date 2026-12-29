@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import { SITE_NAME, SITE_URL } from "@/data/brands";
 import MinoxidilTopChatWidget from "@/components/MinoxidilTopChatWidget";
+import AmazonClickTracker from "./AmazonClickTracker";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -89,6 +90,7 @@ export default function RootLayout({
       <body className="min-h-screen flex flex-col bg-white text-slate-900 antialiased">
         {children}
         <MinoxidilTopChatWidget />
+              <AmazonClickTracker />
       </body>
     </html>
   );
