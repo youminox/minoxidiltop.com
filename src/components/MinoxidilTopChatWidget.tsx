@@ -25,11 +25,31 @@ export interface ChatArticleCard {
   excerpt: string;
 }
 
+export interface ChatProductCard {
+  id: string;
+  asin?: string | null;
+  badge?: string | null;
+  title: string;
+  subtitle?: string | null;
+  url: string;
+  image?: string | null;
+  price_display?: string | null;
+  list_price_display?: string | null;
+  savings_percentage?: number | null;
+  in_stock?: boolean | null;
+  is_out_of_stock?: boolean | null;
+  live?: boolean;
+  region?: "ES" | "US";
+  cta_label?: string | null;
+  fetched_at?: string | null;
+}
+
 interface ChatMessage {
   id: string;
   role: "user" | "assistant";
   content: string;
   recommendedArticles?: ChatArticleCard[];
+  recommendedProducts?: ChatProductCard[];
   suggestedOptions?: string[];
   createdAt: string;
 }
@@ -57,6 +77,9 @@ export default function MinoxidilTopChatWidget() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [failedProductImages, setFailedProductImages] = useState<
+    Record<string, boolean>
+  >({});
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -188,6 +211,7 @@ export default function MinoxidilTopChatWidget() {
           role: m.role,
           content: m.content,
         }));
+        const detectedRegion = detectUserAmazonRegion();
 
         const res = await fetch(CHAT_ENDPOINT, {
           method: "POST",
@@ -198,7 +222,8 @@ export default function MinoxidilTopChatWidget() {
             visitor_id: visitorId,
             message: trimmed,
             history: historyPayload.slice(0, -1),
-            amazon_region: detectUserAmazonRegion(),
+            amazon_region: detectedRegion,
+            region: detectedRegion,
             page_url:
               typeof window !== "undefined"
                 ? window.location.href
@@ -222,6 +247,9 @@ export default function MinoxidilTopChatWidget() {
             "Te recomiendo revisar nuestro ranking en [MinoxidilTop.com](https://minoxidiltop.com/) y conocer el #1 del Perú en [YouMinox.com](https://youminox.com).",
           recommendedArticles: Array.isArray(data.recommended_articles)
             ? data.recommended_articles
+            : [],
+          recommendedProducts: Array.isArray(data.recommended_products)
+            ? data.recommended_products
             : [],
           suggestedOptions: Array.isArray(data.suggested_options)
             ? data.suggested_options
@@ -487,6 +515,117 @@ export default function MinoxidilTopChatWidget() {
                       <div className="rounded-2xl rounded-tl-sm bg-white border border-slate-200 p-3.5 text-[13.5px] text-slate-800 shadow-xs">
                         {renderFormattedContent(msg.content)}
                       </div>
+
+                      {/* Recommended Amazon Product Cards */}
+                      {msg.recommendedProducts &&
+                        msg.recommendedProducts.length > 0 && (
+                          <div className="space-y-2">
+                            {msg.recommendedProducts.map((prod, idx) => {
+                              const showLiveESPrice =
+                                prod.region === "ES" &&
+                                Boolean(prod.live) &&
+                                Boolean(prod.price_display);
+                              const hasPhoto =
+                                Boolean(prod.image) &&
+                                !failedProductImages[prod.image || ""];
+
+                              return (
+                                <div
+                                  key={`${prod.id}-${idx}`}
+                                  className="rounded-2xl bg-gradient-to-br from-amber-50/90 via-white to-white border border-amber-300/90 p-3 shadow-xs hover:border-amber-500 transition-all"
+                                >
+                                  <div className="flex items-start gap-3">
+                                    {hasPhoto && prod.image ? (
+                                      <div className="w-16 h-16 rounded-xl bg-white border border-amber-200 p-1 flex items-center justify-center shrink-0 overflow-hidden">
+                                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                                        <img
+                                          src={prod.image}
+                                          alt={prod.title}
+                                          loading="lazy"
+                                          onError={() =>
+                                            setFailedProductImages((prev) => ({
+                                              ...prev,
+                                              [prod.image as string]: true,
+                                            }))
+                                          }
+                                          className="max-h-full max-w-full object-contain"
+                                        />
+                                      </div>
+                                    ) : (
+                                      <div className="w-11 h-11 rounded-xl bg-amber-100 border border-amber-300/70 flex items-center justify-center text-lg shrink-0">
+                                        🛒
+                                      </div>
+                                    )}
+
+                                    <div className="min-w-0 flex-1">
+                                      {prod.badge && (
+                                        <span className="inline-block text-[10px] font-extrabold text-amber-900 bg-amber-100 border border-amber-300/60 px-2 py-0.5 rounded-full truncate max-w-full">
+                                          {prod.badge}
+                                        </span>
+                                      )}
+                                      <h4 className="mt-1 font-extrabold text-xs sm:text-[13px] text-slate-900 line-clamp-2 leading-snug">
+                                        {prod.title}
+                                      </h4>
+
+                                      {showLiveESPrice && (
+                                        <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+                                          <span className="text-sm font-black text-slate-900">
+                                            {prod.price_display}
+                                          </span>
+                                          {prod.list_price_display &&
+                                            prod.list_price_display !==
+                                              prod.price_display && (
+                                              <span className="text-[11px] text-slate-400 line-through">
+                                                {prod.list_price_display}
+                                              </span>
+                                            )}
+                                          {typeof prod.savings_percentage ===
+                                            "number" &&
+                                            prod.savings_percentage > 0 && (
+                                              <span className="rounded bg-emerald-600 px-1.5 py-0.5 text-[10px] font-black text-white">
+                                                -{prod.savings_percentage}%
+                                              </span>
+                                            )}
+                                          {prod.is_out_of_stock ? (
+                                            <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-extrabold text-amber-900">
+                                              Sin stock
+                                            </span>
+                                          ) : prod.in_stock ? (
+                                            <span className="rounded-full bg-emerald-50 border border-emerald-200 px-2 py-0.5 text-[10px] font-extrabold text-emerald-700">
+                                              ✓ En stock
+                                            </span>
+                                          ) : null}
+                                        </div>
+                                      )}
+                                    </div>
+                                  </div>
+
+                                  <a
+                                    href={prod.url}
+                                    target="_blank"
+                                    rel="nofollow sponsored noopener noreferrer"
+                                    onClick={() =>
+                                      trackArticleClick(prod.url, {
+                                        slug: prod.id,
+                                        title: prod.title,
+                                        category: "amazon-affiliate",
+                                      })
+                                    }
+                                    className="mt-2.5 w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-black text-xs py-2 px-3 transition-colors shadow-2xs"
+                                  >
+                                    <span>
+                                      {prod.cta_label ||
+                                        (prod.region === "ES"
+                                          ? "Ver oferta en Amazon.es"
+                                          : "Ver en Amazon")}
+                                    </span>
+                                    <span aria-hidden="true">↗</span>
+                                  </a>
+                                </div>
+                              );
+                            })}
+                          </div>
+                        )}
 
                       {/* Recommended Article Cards */}
                       {msg.recommendedArticles &&
