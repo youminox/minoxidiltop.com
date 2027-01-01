@@ -44,7 +44,7 @@ export function AmazonBrandButton({
   label?: string;
   className?: string;
 }) {
-  const [region, setRegion] = useState<AmazonStoreRegion>("US");
+  const [region, setRegion] = useState<AmazonStoreRegion>("ES");
 
   useEffect(() => {
     setRegion(detectUserAmazonRegion());
@@ -164,7 +164,7 @@ export default function AmazonAffiliateBox({
   sectionSubtitle,
   products,
 }: AmazonAffiliateBoxProps) {
-  const [region, setRegion] = useState<AmazonStoreRegion>("US");
+  const [region, setRegion] = useState<AmazonStoreRegion>("ES");
   const [bundle, setBundle] = useState<AmazonBundleResponse | null>(null);
   const [variationsByAsin, setVariationsByAsin] = useState<
     Record<string, AmazonProductVariation[]>
